@@ -61,15 +61,15 @@
   --font-size-base: 1rem;
 }
 
-/* Scribbly — bright paper + violet light palette */
+/* Scribbly — bright paper + warm light palette */
 body.light-theme,
 body.light-theme-alt {
   --color-background: #f6f7fb;
   --color-surface: #ffffff;
   --color-text-primary: #171b2d;
   --color-text-muted: #68728a;
-  --color-accent: #5752d9;
-  --color-accent-strong: #433fbd;
+  --color-accent: var(--ep-primary);
+  --color-accent-strong: var(--ep-primary-dark);
   --color-border: #e2e5ef;
   --color-success: #168c78;
   --color-danger: #c84f68;
@@ -79,16 +79,16 @@ body.light-theme-alt {
   --card-bg-color: var(--color-surface);
   --card-text-color: var(--color-text-primary);
   --btn-bg-color: var(--color-accent);
-  --btn-bg-color-rgb: 87, 82, 217;
+  --btn-bg-color-rgb: 217, 119, 6;
   --btn-text-color: #ffffff;
   --btn-hover-bg-color: var(--color-accent-strong);
-  --link-color: #4c47c4;
-  --link-hover-color: #332fa2;
+  --link-color: var(--ep-primary-dark);
+  --link-hover-color: var(--ep-primary-hover);
   --footer-bg-color: #ffffff;
   --footer-text-color: var(--color-text-muted);
   --footer-border-color: var(--color-border);
   --card-box-shadow: 0 10px 30px rgba(35, 42, 74, .08);
-  --hero-bg: radial-gradient(ellipse 75% 70% at 80% 25%, rgba(87,82,217,.13), rgba(246,247,251,0) 70%);
+  --hero-bg: radial-gradient(ellipse 75% 70% at 80% 25%, rgba(217,119,6,.13), rgba(246,247,251,0) 70%);
   --input-bg: #ffffff;
   --input-text: var(--color-text-primary);
   --input-border: var(--color-border);
