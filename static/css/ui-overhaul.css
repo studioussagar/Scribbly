@@ -603,9 +603,15 @@ h1, h2, h3, h4, h5, h6, .navbar-brand, .btn { font-family: var(--font-display); 
   fill: #FFFFFF;
 }
 .explore-page .blog-list-search .search__icon:hover { background: var(--btn-hover-bg-color); }
-.explore-page .blog-list-search .search__icon svg { width: 18px; height: 18px; }
+.explore-page .blog-list-search .search__icon svg {
+  width: 24px;
+  height: 24px;
+}
 .explore-page .blog-list-search .search__icon svg path {
   stroke: #FFFFFF !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   fill: none !important;
 }
 body.light-theme .explore-page .blog-list-search,
