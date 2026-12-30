@@ -604,8 +604,8 @@ h1, h2, h3, h4, h5, h6, .navbar-brand, .btn { font-family: var(--font-display); 
 }
 .explore-page .blog-list-search .search__icon:hover { background: var(--btn-hover-bg-color); }
 .explore-page .blog-list-search .search__icon svg {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
 }
 .explore-page .blog-list-search .search__icon svg path {
   stroke: #FFFFFF !important;
@@ -875,29 +875,5 @@ body.light-theme-alt .explore-page .pagination .page-link:hover {
   body.light-theme .design-navbar .navbar-nav > .nav-item:last-child .nav-link::after,
   body.light-theme-alt .design-navbar .navbar-nav > .nav-item:last-child .nav-link::after {
     color: #FFFFFF !important;
-  }
-}
-
-/* Final Light/Dark header surface and toggle focus cleanup. */
-@media (max-width: 1024px) {
-  body.light-theme .design-header,
-  body.light-theme-alt .design-header {
-    background: #FFFFFF !important;
-    background-color: #FFFFFF !important;
-  }
-  body.dark-theme .design-header {
-    background: #0F111A !important;
-    background-color: #0F111A !important;
-  }
-  .design-header .navbar-toggler,
-  .design-header .navbar-toggler:focus,
-  .design-header .navbar-toggler:active {
-    border: 0 !important;
-    box-shadow: none !important;
-    outline: none !important;
-  }
-  .explore-page .blog-list-search .search__icon svg {
-    width: 18px !important;
-    height: 18px !important;
   }
 }
