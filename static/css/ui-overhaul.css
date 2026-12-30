@@ -901,29 +901,3 @@ body.light-theme-alt .explore-page .pagination .page-link:hover {
     height: 18px !important;
   }
 }
-
-/* Final Explore column and Light Mode header corrections. */
-body.light-theme .design-header,
-body.light-theme-alt .design-header,
-body.light-theme .design-header .design-navbar,
-body.light-theme-alt .design-header .design-navbar {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-  border-bottom: 1px solid #E2E8F0 !important;
-}
-body.dark-theme .design-header,
-body.dark-theme .design-header .design-navbar {
-  background: #0F111A !important;
-  background-color: #0F111A !important;
-}
-.explore-page > .row > .col-md-8 .blog-list-search .search__icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.explore-page > .row > .col-md-8 .blog-list-search .search__icon svg,
-.explore-page > .row > .col-md-8 .blog-list-search .search__icon i {
-  width: 18px !important;
-  height: 18px !important;
-  font-size: 18px !important;
-}
