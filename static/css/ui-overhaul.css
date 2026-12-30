@@ -37,8 +37,10 @@ h1, h2, h3 { letter-spacing: -.04em; }
 /* Header / navigation */
 .container.sticky-top {
   max-width: 1280px;
-  padding-top: 14px !important;
-  background: transparent !important;
+  padding-top: 0 !important;
+  background: color-mix(in srgb, var(--bg-color) 86%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
 }
 header {
   position: relative;
@@ -49,6 +51,7 @@ header {
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(18px) saturate(135%);
 }
+.container.sticky-top > header { margin-top: 0 !important; }
 .navbar-brand { padding: 2px 8px !important; }
 .site-logo { height: 45px !important; width: auto; }
 .navbar-nav { gap: 3px; }
@@ -191,7 +194,7 @@ footer > .container { border-top: 1px solid var(--footer-border-color); padding-
 .checkbox:checked ~ .slider::before { transform: translateX(18px) !important; background: var(--btn-text-color) !important; }
 
 @media (max-width: 991.98px) {
-  .container.sticky-top { padding-top: 8px !important; }
+  .container.sticky-top { padding-top: 0 !important; }
   header { border-radius: 16px; }
   .navbar-collapse { border-radius: 0 0 16px 16px !important; }
   .hero-section { min-height: 400px; }
