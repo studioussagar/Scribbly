@@ -672,3 +672,89 @@ body.light-theme-alt .explore-empty-state { border-color: #CBD5E1; background: #
   .explore-page { padding-inline: 20px; }
   .explore-page .blog-list-search { max-width: none; }
 }
+
+/* Final mobile/tablet navigation fixes. */
+:root {
+  --mobile-nav-accent: var(--btn-bg-color);
+  --mobile-nav-accent-hover: var(--btn-hover-bg-color);
+  --mobile-nav-accent-rgb: var(--btn-bg-color-rgb);
+  --mobile-nav-accent-text: var(--btn-text-color);
+}
+body.light-theme,
+body.light-theme-alt {
+  /* Use the existing warm Light Mode palette instead of the violet accent. */
+  --mobile-nav-accent: var(--ep-primary);
+  --mobile-nav-accent-hover: var(--ep-primary-dark);
+  --mobile-nav-accent-rgb: 217, 119, 6;
+  --mobile-nav-accent-text: #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  .design-header {
+    position: relative !important;
+    z-index: 50 !important;
+  }
+  .design-navbar .navbar-collapse {
+    z-index: 45 !important;
+  }
+  .design-navbar .navbar-collapse.show::before {
+    z-index: 40 !important;
+  }
+
+  .design-navbar .navbar-toggler-icon {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background-image: none !important;
+    font-size: 0;
+  }
+  .design-navbar .navbar-toggler-icon::before {
+    content: "☰";
+    font-size: 22px;
+    line-height: 1;
+    color: #FFFFFF;
+  }
+  .design-navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+    content: "×";
+    font-size: 30px;
+    font-weight: 300;
+  }
+
+  .design-navbar .navbar-nav .nav-link.active,
+  .design-navbar .navbar-nav .nav-link:hover,
+  .design-navbar .navbar-nav .nav-link:focus {
+    color: var(--mobile-nav-accent) !important;
+  }
+  .design-navbar .navbar-nav > .nav-item:last-child .nav-link {
+    background: var(--mobile-nav-accent) !important;
+    color: var(--mobile-nav-accent-text) !important;
+  }
+  .design-navbar .navbar-nav > .nav-item:last-child .nav-link::after {
+    color: var(--mobile-nav-accent-text) !important;
+  }
+  .design-navbar .nav-item:has(.custom-search) .search-container {
+    overflow: hidden !important;
+    box-sizing: border-box;
+    padding: 0 !important;
+    border-color: var(--footer-border-color) !important;
+  }
+  .design-navbar .nav-item:has(.custom-search) .search-container:focus-within {
+    border-color: var(--mobile-nav-accent) !important;
+    box-shadow: 0 0 0 2px rgba(var(--mobile-nav-accent-rgb), .18) !important;
+  }
+  .design-navbar .nav-item:has(.custom-search) .search__icon {
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: var(--mobile-nav-accent) !important;
+    color: #FFFFFF !important;
+  }
+  .design-navbar .nav-item:has(.custom-search) .search__icon:hover {
+    background: var(--mobile-nav-accent-hover) !important;
+  }
+  .design-navbar .nav-item:has(.custom-search) .search__icon svg,
+  .design-navbar .nav-item:has(.custom-search) .search__icon svg path {
+    stroke: #FFFFFF !important;
+  }
+}
