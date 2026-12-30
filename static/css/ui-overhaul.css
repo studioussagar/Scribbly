@@ -758,3 +758,74 @@ body.light-theme-alt {
     stroke: #FFFFFF !important;
   }
 }
+
+/* Remove the decorative navbar blur; the open-menu backdrop remains separate. */
+.container.sticky-top,
+.design-header {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+@media (max-width: 1024px) {
+  .design-navbar .navbar-toggler {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+  }
+  .design-navbar .navbar-toggler-icon {
+    flex: 0 0 22px;
+    margin: 0;
+  }
+  .design-navbar .nav-item:has(.custom-search) .search__icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  .design-navbar .nav-item:has(.custom-search) .search__icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+/* Light Mode header and Explore controls use the warm native accent. */
+body.light-theme .design-navbar .navbar-toggler,
+body.light-theme-alt .design-navbar .navbar-toggler {
+  background: var(--mobile-nav-accent) !important;
+}
+body.light-theme .design-navbar .navbar-nav .nav-link.active::after,
+body.light-theme-alt .design-navbar .navbar-nav .nav-link.active::after {
+  background: var(--mobile-nav-accent) !important;
+}
+body.light-theme .design-navbar #nav-search-toggle:hover,
+body.light-theme-alt .design-navbar #nav-search-toggle:hover {
+  border-color: var(--mobile-nav-accent) !important;
+  color: var(--mobile-nav-accent) !important;
+}
+body.light-theme .explore-page .blog-list-search:focus-within,
+body.light-theme-alt .explore-page .blog-list-search:focus-within {
+  border-color: var(--mobile-nav-accent) !important;
+  box-shadow: 0 0 0 3px rgba(var(--mobile-nav-accent-rgb), .14) !important;
+}
+body.light-theme .explore-page .blog-list-search .search__icon,
+body.light-theme-alt .explore-page .blog-list-search .search__icon {
+  background: var(--mobile-nav-accent) !important;
+}
+body.light-theme .explore-page .blog-list-search .search__icon:hover,
+body.light-theme-alt .explore-page .blog-list-search .search__icon:hover {
+  background: var(--mobile-nav-accent-hover) !important;
+}
+body.light-theme .explore-empty-icon,
+body.light-theme-alt .explore-empty-icon {
+  color: var(--mobile-nav-accent) !important;
+}
+body.light-theme .explore-page .pagination .page-item.active .page-link,
+body.light-theme-alt .explore-page .pagination .page-item.active .page-link,
+body.light-theme .explore-page .pagination .page-link:hover,
+body.light-theme-alt .explore-page .pagination .page-link:hover {
+  background: var(--mobile-nav-accent) !important;
+  border-color: var(--mobile-nav-accent) !important;
+  color: var(--mobile-nav-accent-text) !important;
+}
