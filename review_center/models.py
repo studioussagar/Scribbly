@@ -32,11 +32,8 @@ class WriterApplication(models.Model):
     submitted_at = models.DateTimeField( auto_now_add=True )
 
     reviewed_at = models.DateTimeField( null=True, blank=True )
-    confirmation_due_at = models.DateTimeField( null=True, blank=True
-)
-    auto_confirmation_scheduled = models.BooleanField(
-    default=False
-)
+    confirmation_due_at = models.DateTimeField( null=True, blank=True)
+    auto_confirmation_scheduled = models.BooleanField(default=False)
 
 class ApplicationAnalysis(models.Model):
 

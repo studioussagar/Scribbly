@@ -1,7 +1,7 @@
 from ..application_analyzer import ApplicationAnalyzer
 from ..decision_agent import DecisionAgent
 from ..risk_assessment import RiskAssessmentAgent
-from ..confirmation_engine.confirm import call_engine
+from ..confirmation_engine.scheduler import ConfirmationScheduler
 
 class TalentAcquisitionOrchestrate:
     def __init__(self):
@@ -11,4 +11,4 @@ class TalentAcquisitionOrchestrate:
         ApplicationAnalyzer( application ).analyze()
         RiskAssessmentAgent( application).assess()
         DecisionAgent(application).decide()
-        call_engine(application)
+        ConfirmationScheduler(application).schedule()

@@ -2,7 +2,6 @@ from google import genai
 import os
 from dotenv import load_dotenv
 
-
 load_dotenv()
 
 class GeminiClient:
@@ -13,7 +12,7 @@ class GeminiClient:
         client = self.client
         try:
             response = client.models.generate_content(
-                model = "gemini-3.1-flash-lite-preview",
+                model = "gemini-3.5-flash-lite",
                 contents = prompt
             )
             return getattr(response,"text",str(response))
