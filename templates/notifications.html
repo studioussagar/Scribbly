@@ -18,7 +18,7 @@
 
 {% for notification in notifications %}
 
-  <div class="card mb-3 shadow-sm {% if not notification.is_read %}border-primary{% endif %}">
+  <div class="card mb-3 shadow-sm {% if not notification.is_read %}border border-2{% endif %}" {% if not notification.is_read %}style="border-color: var(--btn-bg-color) !important;"{% endif %}>
     <div class="card-body">
 
       <div class="d-flex justify-content-between align-items-start">

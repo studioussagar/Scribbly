@@ -142,43 +142,43 @@ h6 { font-size: clamp(0.9rem, 1.5vw, 1rem); }
     font-weight: var(--font-weight-bold);
     font-size: var(--font-size-large);
     margin-bottom: var(--spacing-large);
-    border-bottom: 2px solid var(--color-primary);
+    border-bottom: 2px solid var(--ep-primary);
     padding-bottom: 0.3rem;
-    color: var(--color-text-primary);
+    color: var(--ep-text-primary);
 }
 
 .container.edit-profile-container h4 {
     font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-medium);
     margin: var(--spacing-large) 0 var(--spacing-medium);
-    color: var(--color-text-primary);
+    color: var(--ep-text-primary);
 }
 
 .container.edit-profile-container label.form-label {
     display: block;
     margin-bottom: var(--spacing-small);
     font-weight: var(--font-weight-semibold);
-    color: var(--color-text-secondary);
+    color: var(--ep-text-secondary);
     font-size: 0.95rem;
 }
 
 .container.edit-profile-container .form-text {
     font-size: var(--font-size-small);
-    color: var(--color-text-secondary);
+    color: var(--ep-text-secondary);
     margin-top: 0.15rem;
 }
 
 .container.edit-profile-container .text-danger {
     margin-top: 0.25rem;
     font-size: var(--font-size-small);
-    color: var(--color-error);
+    color: var(--ep-error);
     font-weight: var(--font-weight-semibold);
 }
 
 /* Badge styles */
 .badge.role-badge {
     background-color: var(--btn-bg-color);
-    color: var(--card-text-color);
+    color: var(--btn-text-color, var(--card-text-color));
     padding: 0.35em 0.6em;
     border-radius: 6px;
     font-size: var(--font-size-small);
@@ -187,10 +187,15 @@ h6 { font-size: clamp(0.9rem, 1.5vw, 1rem); }
 
 .topic-pill {
     background: var(--btn-bg-color);
-    color: var(--card-text-color);
+    color: var(--btn-text-color, var(--card-text-color));
     padding: 0.3em 0.6em;
     border-radius: 9999px;
     font-size: var(--font-size-small);
+}
+
+/* Calm solid headline treatment (replaces gradient-text look) */
+.text-gradient {
+    color: var(--text-color);
 }
 
 /* Card header */
@@ -198,7 +203,7 @@ h6 { font-size: clamp(0.9rem, 1.5vw, 1rem); }
 .card-header .mb-0 {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #1f2937;
+    color: var(--card-text-color);
     margin: 0;
     line-height: 1.4;
 }

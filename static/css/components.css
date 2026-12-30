@@ -4,12 +4,12 @@
 .btn-primary, .btn-success {
     background-color: var(--btn-bg-color) !important;
     border-color: var(--btn-bg-color) !important;
-    color: #ffffff !important;
+    color: var(--btn-text-color, #ffffff) !important;
 }
 .btn-primary:hover, .btn-primary:focus, .btn-success:hover, .btn-success:focus {
     background-color: var(--btn-hover-bg-color) !important;
     border-color: var(--btn-hover-bg-color) !important;
-    color: #ffffff !important;
+    color: var(--btn-text-color, #ffffff) !important;
 }
 
 /* Outline Buttons */
@@ -21,7 +21,7 @@
 .btn-outline-primary:hover, .btn-outline-success:hover {
     background-color: var(--btn-bg-color) !important;
     border-color: var(--btn-bg-color) !important;
-    color: #ffffff !important;
+    color: var(--btn-text-color, #ffffff) !important;
 }
 
 /* Secondary & Outline Secondary */
@@ -63,7 +63,7 @@
 .card .btn {
     background-color: var(--btn-bg-color);
     border: none;
-    color: var(--card-text-color);
+    color: var(--btn-text-color, var(--card-text-color));
 }
 .card .btn:hover {
     background-color: var(--btn-hover-bg-color);
@@ -71,28 +71,31 @@
 
 /* Edit profile form buttons */
 .container.edit-profile-container button.btn-primary {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-hover));
+    background: linear-gradient(135deg, var(--ep-primary), var(--ep-primary-hover));
     border: none;
     padding: 0.7rem 2rem;
     font-size: 1.1rem;
     font-weight: var(--font-weight-bold);
-    color: white;
+    color: var(--btn-text-color, #1C1917);
     border-radius: var(--btn-border-radius);
-    box-shadow: 0 8px 15px var(--color-shadow-deep);
-    transition: background 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 8px 15px var(--ep-shadow-deep);
+    transition: box-shadow 0.25s ease-out, transform 0.15s ease-out;
     cursor: pointer;
     align-self: flex-start;
 }
+.container.edit-profile-container button.btn-primary:active {
+    transform: scale(0.98);
+}
 
 .container.edit-profile-container button.btn-primary:hover {
-    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary-hover));
-    box-shadow: 0 10px 20px rgba(90, 103, 216, 0.5);
+    background: linear-gradient(135deg, var(--ep-primary-dark), var(--ep-primary-hover));
+    box-shadow: 0 10px 20px rgba(15, 118, 110, 0.45);
 }
 
 .container.edit-profile-container button.btn-secondary,
 .container.edit-profile-container a.btn-secondary {
-    background: var(--color-bg-input);
-    color: var(--color-text-secondary);
+    background: var(--ep-bg-input);
+    color: var(--ep-text-secondary);
     border: none;
     padding: 0.7rem 2rem;
     font-size: 1.1rem;
@@ -102,13 +105,13 @@
     text-decoration: none;
     display: inline-block;
     margin-left: 1.25rem;
-    transition: background 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease-out, color 0.25s ease-out;
 }
 
 .container.edit-profile-container button.btn-secondary:hover,
 .container.edit-profile-container a.btn-secondary:hover {
-    background: #e2e8f0;
-    color: var(--color-text-primary);
+    background: #E7E5E4;
+    color: var(--ep-text-primary);
 }
 
 @media (max-width: 576px) {
@@ -127,12 +130,22 @@
     color: var(--card-text-color);
     border: 1px solid rgba(255, 255, 255, 0.05);
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     border-radius: 12px;
 }
 .card:hover {
     transform: translateY(-2px);
     box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+}
+/* Calm light-mode card treatment: hairline border, soft neutral shadow */
+body.light-theme .card,
+body.light-theme-alt .card {
+    border: 1px solid #E7E5E4;
+    box-shadow: 0 0.5rem 1.25rem rgba(28, 25, 23, 0.1);
+}
+body.light-theme .card:hover,
+body.light-theme-alt .card:hover {
+    box-shadow: 0 0.75rem 1.75rem rgba(28, 25, 23, 0.14);
 }
 
 /* Card Responsiveness */
@@ -226,7 +239,7 @@ input[type="email"] {
 }
 button {
     background-color: var(--btn-bg-color);
-    color: #fff;
+    color: var(--btn-text-color, #fff);
     border: none;
 }
 button:hover { background-color: var(--btn-hover-bg-color); }
@@ -253,12 +266,12 @@ textarea.form-control {
 .container.edit-profile-container {
     max-width: 700px;
     margin: 3rem auto;
-    background: var(--color-bg-container);
+    background: var(--ep-bg-container);
     padding: 2rem 3rem;
     border-radius: var(--border-radius);
-    box-shadow: 0 15px 30px var(--color-shadow-light);
-    font-family: var(--font-family);
-    color: var(--color-text-primary);
+    box-shadow: 0 15px 30px var(--ep-shadow-light);
+    font-family: var(--ep-font-family);
+    color: var(--ep-text-primary);
 }
 
 .container.edit-profile-container form {
@@ -276,12 +289,12 @@ textarea.form-control {
 .container.edit-profile-container textarea,
 .container.edit-profile-container select {
     width: 100%;
-    background: var(--color-bg-input);
-    border: 1.5px solid var(--color-border-input);
+    background: var(--ep-bg-input);
+    border: 1.5px solid var(--ep-border-input);
     border-radius: 8px;
     padding: 0.75rem 1rem;
     font-size: var(--font-size-base);
-    color: var(--color-text-primary);
+    color: var(--ep-text-primary);
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
     box-sizing: border-box;
 }
@@ -292,9 +305,9 @@ textarea.form-control {
 .container.edit-profile-container textarea:focus,
 .container.edit-profile-container select:focus {
     outline: none;
-    border-color: var(--color-border-focus);
-    box-shadow: 0 0 6px -1px var(--color-border-focus);
-    background: var(--color-bg-container);
+    border-color: var(--ep-border-focus);
+    box-shadow: 0 0 6px -1px var(--ep-border-focus);
+    background: var(--ep-bg-container);
 }
 
 .container.edit-profile-container textarea {
@@ -344,10 +357,10 @@ textarea.form-control {
     position: relative;
     width: 45px;
     height: 25px;
-    --light: rgb(239, 236, 74);
-    --dark: rgb(69, 5, 172);
-    --link: rgb(27, 129, 112);
-    --link-hover: rgb(24, 94, 82);
+    --light: #D97706;
+    --dark: #2A2D3D;
+    --link: #818CF8;
+    --link-hover: #A5B4FC;
     box-shadow: 0 0 8px var(--link), 0 0 15px var(--link);
     border-radius: 12.5px;
     transition: box-shadow 0.3s ease, background-color 0.3s ease;
@@ -417,7 +430,7 @@ footer {
     border-top: 1px solid var(--footer-border-color);
     padding: 1rem 2rem;
 }
-footer .text-body-secondary { color: #cccccc !important; }
+footer .text-body-secondary { color: var(--color-text-muted) !important; }
 footer a {
     color: var(--footer-text-color);
     transition: color 0.3s ease;
@@ -429,7 +442,7 @@ footer i.bi {
     transition: transform 0.3s ease, color 0.3s ease;
     transform: scale(1);
 }
-footer a:hover i.bi { color: #4fdf27; }
+footer a:hover i.bi { color: var(--link-hover-color); }
 
 /* Footer Mobile */
 @media (max-width: 768px) {
@@ -449,7 +462,7 @@ footer a:hover i.bi { color: #4fdf27; }
    Accents
    ========================= */
 .card small strong {
-    color: #b3bd3baf;
+    color: var(--link-color);
     font-weight: 600;
 }
 span .fw-semibold { color: var(--card-text-color); }
@@ -480,6 +493,10 @@ span .fw-semibold { color: var(--card-text-color); }
     background: var(--card-bg-color);
     color: var(--card-text-color);
     border: 1px solid var(--footer-border-color);
+}
+/* Bootstrap close icon is dark-on-transparent: invert it in dark mode */
+body:not(.light-theme):not(.light-theme-alt) .modal-content .btn-close {
+    filter: invert(1) grayscale(0.2);
 }
 
 /* =========================

@@ -12,6 +12,9 @@
     <!-- Bootstrap, Icons, Typed -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
     <!-- Modular CSS -->
@@ -24,6 +27,7 @@
     <link rel="stylesheet" href="{% static 'css/messenger.css' %}">
     <link rel="stylesheet" href="{% static 'css/responsiveness.css' %}">
     <link rel="stylesheet" href="{% static 'css/chat_whatsapp.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ui-overhaul.css' %}">
 
     <style>
         html,
@@ -48,12 +52,12 @@
 
     <div class="container sticky-top"
         style="background:var(--bg-color); z-index:1030; padding-top:0; padding-bottom:0;">
-        <header class="mb-2 border-bottom border-2 border-primary">
-            <nav class="navbar navbar-expand-lg w-100 py-1">
+        <header class="design-header mb-2 border-bottom border-2" style="border-color: var(--btn-bg-color) !important;">
+            <nav class="design-navbar navbar navbar-expand-lg w-100 py-1">
                 <div class="container-fluid px-0">
                     <!-- Brand far left -->
                     <a href="{% url 'home_view' %}"
-                        class="navbar-brand text-decoration-none logo-container d-flex align-items-center">
+                        class="navbar-brand brand-only text-decoration-none logo-container d-flex align-items-center">
                         <img src="{% static 'img/logo_dark.png' %}" class="site-logo logo-dark" alt="Scribbly Logo"
                             style="height: 55px; width: auto;">
                         <img src="{% static 'img/logo_light.png' %}" class="site-logo logo-light" alt="Scribbly Logo"
@@ -142,18 +146,22 @@
                             </li>
 
                             <!-- 3) Home -->
-                            <li class="nav-item me-lg-2">
+                            <li class="nav-item me-lg-2 nav-sequence-home">
                                 <a href="{% url 'home_view' %}"
                                     class="nav-link {% if request.resolver_match.url_name == 'home_view' %}active{% endif %}">Home</a>
                             </li>
 
                             <!-- 3.5) About -->
-                            <li class="nav-item me-lg-2">
+                            <li class="nav-item me-lg-2 nav-sequence-about">
                                 <a href="{% url 'about_view' %}"
                                     class="nav-link {% if request.resolver_match.url_name == 'about_view' %}active{% endif %}">About</a>
                             </li>
+                            <li class="nav-item me-lg-2 nav-sequence-explore">
+                                <a href="{% url 'blog_list' %}"
+                                    class="nav-link {% if request.resolver_match.url_name == 'blog_list' %}active{% endif %}">Explore</a>
+                            </li>
                             <!-- 5) Categories pill -->
-                            <li class="nav-item dropdown me-lg-2">
+                            <li class="nav-item dropdown me-lg-2 nav-sequence-categories">
                                 <a class="nav-link dropdown-toggle px-3 py-2 rounded-pill" href="#"
                                     id="categoryDropdown" role="button" data-bs-toggle="dropdown"
                                     aria-expanded="false">Categories</a>
@@ -395,39 +403,35 @@
         });
     </script>
 
-    <!-- Collapsible search reveal -->
+    <!-- Dropdown search reveal, matching the standalone frontend redesign -->
     <script>
         (function () {
             const toggleBtn = document.getElementById('nav-search-toggle');
             const box = document.getElementById('nav-search-reveal');
+            if (!toggleBtn || !box) return;
 
             function openBox() {
                 box.classList.add('open');
                 toggleBtn.setAttribute('aria-expanded', 'true');
                 const input = box.querySelector('input');
-                if (input) setTimeout(() => input.focus(), 150);
+                if (input) input.focus();
             }
             function closeBox() {
                 box.classList.remove('open');
                 toggleBtn.setAttribute('aria-expanded', 'false');
             }
-            function toggle() {
-                if (box.classList.contains('open')) closeBox(); else openBox();
-            }
 
             toggleBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                toggle();
+                if (box.classList.contains('open')) closeBox();
+                else openBox();
             });
 
-            // Escape or outside click closes
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape' && box.classList.contains('open')) closeBox();
             });
             document.addEventListener('click', (e) => {
-                if (!box.contains(e.target) && e.target !== toggleBtn && !toggleBtn.contains(e.target)) {
-                    if (box.classList.contains('open')) closeBox();
-                }
+                if (!box.contains(e.target) && !toggleBtn.contains(e.target)) closeBox();
             });
         })();
     </script>

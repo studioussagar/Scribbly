@@ -69,3 +69,12 @@ media/
 
 .DS_Store
 Thumbs.db
+
+# =========================
+
+# Archify generated diagrams (local artifacts - regenerate via skill)
+
+# =========================
+
+*-architecture.html
+*.visual-check.*

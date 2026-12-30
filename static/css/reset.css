@@ -45,8 +45,14 @@ input::placeholder, textarea::placeholder {
 /* Focus state */
 input:focus, textarea:focus, select:focus {
     border-color: var(--btn-bg-color) !important;
-    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25) !important;
+    box-shadow: 0 0 0 0.2rem rgba(var(--btn-bg-color-rgb), 0.22) !important;
     outline: none;
+}
+
+/* Visible keyboard focus for everything else (inputs keep the ring above) */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
+    outline: 2px solid var(--btn-bg-color);
+    outline-offset: 2px;
 }
 
 /* Ensure file inputs also pick up theme */
@@ -99,4 +105,14 @@ input[type="text"]:focus {
 .card .text-muted {
     color: var(--text-muted-color) !important;
     opacity: 1 !important;
+}
+
+/* Respect users who prefer reduced motion: collapse all CSS motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
