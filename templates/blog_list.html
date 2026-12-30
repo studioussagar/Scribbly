@@ -4,12 +4,13 @@
 
 {% block content %}
 
+<div class="explore-page">
 <div class="row">
   <!-- Main Content -->
   <div class="col-md-8">
 
     <!-- Search bar targeting the same list URL -->
-    <form class="custom-search container mb-3" method="get" action="">
+    <form class="custom-search container blog-list-search mb-3" method="get" action="">
       <div class="search-container">
         <input type="text" class="input" name="q" value="{{ query }}" placeholder="Search..." aria-label="Search">
         <button type="submit" class="search__icon" aria-label="Submit search">
@@ -25,7 +26,7 @@
     </h2>
 
     {% for post in posts %}
-      <div class="card mb-4 shadow-sm">
+      <div class="card explore-card mb-4 shadow-sm">
         <div class="card-body">
           <h4 class="card-title">
             <a href="{% url 'blog_view' post.slug %}" class="text-decoration-none">{{ post.title }}</a>
@@ -38,7 +39,11 @@
         </div>
       </div>
     {% empty %}
-      <p>No blog posts available.</p>
+      <div class="explore-empty-state" role="status">
+        <div class="explore-empty-icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i><i class="bi bi-pencil"></i></div>
+        <h3>No posts yet</h3>
+        <p>Check back soon or be the first to share a story on Scribbly.</p>
+      </div>
     {% endfor %}
 
     <!-- Pagination (preserves q) -->
@@ -66,12 +71,12 @@
 
   <!-- Sidebar -->
   <div class="col-md-4">
-    <div class="p-4 mb-4 bg-light rounded">
+    <div class="explore-sidebar-card p-4 mb-4 bg-light rounded">
       <h4>About Scribbly</h4>
       <p>Welcome to Scribbly, a space built for storytellers, thinkers, and curious minds. Whether you're here to read insightful posts or share your own experiences, this blog is yours to explore. I'm Sagar, a developer passionate about coding, design, and building platforms that connect people through ideas. Dive in, contribute, and be part of something meaningful.</p>
     </div>
 
-    <div class="p-4 mb-4 bg-light rounded">
+    <div class="explore-sidebar-card p-4 mb-4 bg-light rounded">
       <h4>Categories</h4>
       <div class="d-flex flex-wrap gap-2">
         {% for category in categories %}
@@ -82,7 +87,7 @@
       </div>
     </div>
 
-    <div class="p-4 mb-4 bg-light rounded">
+    <div class="explore-sidebar-card p-4 mb-4 bg-light rounded">
       <h4>Popular Posts</h4>
       <ul class="list-unstyled">
         {% for pop in popular_posts %}
@@ -91,6 +96,7 @@
       </ul>
     </div>
   </div>
+</div>
 </div>
 
 {% endblock %}
